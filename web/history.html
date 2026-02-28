@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>历史文档工作台</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./history.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <main class="shell">
+      <header class="hero card">
+        <div class="hero-top">
+          <p class="eyebrow">Voice-Driven Legal Notes</p>
+          <div class="hero-actions">
+            <nav class="page-switch" aria-label="页面导航">
+              <a class="page-switch-link" href="/">生成页</a>
+              <a class="page-switch-link is-active" href="/history">历史文档</a>
+            </nav>
+          </div>
+        </div>
+        <h1>历史文档工作台</h1>
+        <p class="subtitle">统一查看、编辑、分类、删除历史文档，并支持语音检索复盘。</p>
+      </header>
+
+      <section class="history-board">
+        <aside class="history-pane card pane-nav">
+          <div class="pane-head">
+            <div class="vault-name">Legal Vault</div>
+          </div>
+          <div class="filter-box">
+            <input id="searchInput" class="text-input" type="text" placeholder="搜索标题 / 分类 / 时间 / 关系" />
+            <div class="filter-row">
+              <select id="domainFilter" class="text-input">
+                <option value="">全部法域</option>
+              </select>
+              <select id="typeFilter" class="text-input">
+                <option value="">全部类型</option>
+              </select>
+            </div>
+            <button id="refreshBtn" class="btn btn-ghost" type="button">刷新文档列表</button>
+          </div>
+          <div id="statsText" class="stats-text">载入中...</div>
+          <div id="docList" class="doc-list"></div>
+        </aside>
+
+        <section class="history-pane card pane-editor">
+          <div class="editor-top">
+            <div class="status-inline">
+              <span id="dirtyDot" class="dirty-dot"></span>
+              <span id="editorStatus">请选择左侧文档开始编辑</span>
+            </div>
+            <div class="voice-tools">
+              <button id="voiceReviewBtn" class="btn btn-accent" type="button">语音检索</button>
+              <button id="speakCurrentBtn" class="btn btn-ghost" type="button">朗读</button>
+              <button id="stopSpeakBtn" class="btn btn-ghost" type="button">停止</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label for="editTitle">标题</label>
+            <input id="editTitle" class="text-input" type="text" placeholder="文档标题" />
+          </div>
+
+          <div class="field-block grow">
+            <label for="editContent">正文</label>
+            <textarea id="editContent" placeholder="在这里直接编辑文档正文..."></textarea>
+          </div>
+
+          <div class="voice-status-row">
+            <label class="toggle">
+              <input id="autoSpeakToggle" type="checkbox" checked />
+              语音检索后自动朗读
+            </label>
+            <span id="voiceReviewStatus" class="voice-status">提示：点击“语音检索”后说出复盘关键词。</span>
+          </div>
+        </section>
+
+        <aside class="history-pane card pane-meta">
+          <h2>文档属性</h2>
+          <div class="field-block">
+            <label for="metaType">内容类型</label>
+            <select id="metaType" class="text-input">
+              <option value="输入知识">输入知识</option>
+              <option value="查询知识">查询知识</option>
+            </select>
+          </div>
+          <div class="field-block">
+            <label for="metaDomain">法域</label>
+            <input id="metaDomain" class="text-input" list="domainSuggestions" placeholder="例如：行政法" />
+            <datalist id="domainSuggestions"></datalist>
+          </div>
+          <div class="field-block">
+            <label for="metaCategory">分类</label>
+            <input id="metaCategory" class="text-input" placeholder="例如：行政法/行政处罚程序/输入知识" />
+          </div>
+
+          <div class="meta-readonly">
+            <div><span>创建时间</span><strong id="metaCreatedAt">-</strong></div>
+            <div><span>更新时间</span><strong id="metaUpdatedAt">-</strong></div>
+            <div><span>归档关系</span><strong id="metaRelation">-</strong></div>
+            <div><span>路径</span><strong id="metaPath">-</strong></div>
+          </div>
+
+          <a id="openDocLink" class="open-link is-disabled" href="#" target="_blank" rel="noreferrer">打开原文文件</a>
+
+          <div class="action-col">
+            <button id="saveDocBtn" class="btn btn-primary" type="button">保存修改</button>
+            <button id="discardBtn" class="btn btn-ghost" type="button">放弃修改</button>
+            <button id="deleteDocBtn" class="btn btn-danger" type="button">删除文档</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script src="./history.js"></script>
+  </body>
+</html>

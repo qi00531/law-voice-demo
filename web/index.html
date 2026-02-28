@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>全语音法律知识库</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <main class="shell">
+      <header class="hero card">
+        <div class="hero-top">
+          <p class="eyebrow">Voice-Driven Legal Notes</p>
+          <div class="hero-actions">
+            <nav class="page-switch" aria-label="页面导航">
+              <a class="page-switch-link is-active" href="/">生成页</a>
+              <a class="page-switch-link" href="/history">历史文档</a>
+            </nav>
+          </div>
+        </div>
+        <h1>全语音驱动法律知识库</h1>
+        <p class="subtitle">
+          输入语音转写文本，自动生成结构化法律文本文档并自动归档。
+        </p>
+      </header>
+
+      <section class="workspace">
+        <article class="panel card panel-input">
+          <div class="panel-head">
+            <h2>语音转写输入</h2>
+            <span id="charCounter">0 字</span>
+          </div>
+          <textarea
+            id="transcriptInput"
+            placeholder="粘贴语音转写内容，例如：行政机关拟作出行政处罚，但未保障陈述申辩权..."
+          ></textarea>
+          <div class="voice-row">
+            <button id="speechBtn" class="btn btn-accent" type="button">开始语音转写</button>
+            <label class="toggle">
+              <input id="autoArchiveCheckbox" type="checkbox" checked disabled />
+              自动建档（必选）
+            </label>
+          </div>
+          <div class="actions">
+            <button id="sampleBtn" class="btn btn-ghost">填充示例</button>
+            <button id="clearBtn" class="btn btn-ghost">清空</button>
+            <button id="generateBtn" class="btn btn-primary">生成法律文档</button>
+          </div>
+          <p id="statusText" class="status">提示：支持 Ctrl + Enter 快速生成</p>
+        </article>
+
+        <article class="panel card panel-output">
+          <div class="panel-head">
+            <h2>结构化文档输出（普通文本）</h2>
+            <div class="panel-tools">
+              <button id="copyBtn" class="btn btn-ghost">复制</button>
+              <button id="downloadBtn" class="btn btn-ghost">下载 .txt</button>
+            </div>
+          </div>
+          <pre id="documentOutput" class="output">点击“生成法律文档”查看结果...</pre>
+          <div class="meta-box">
+            <div class="meta-item">
+              <span>标题</span>
+              <strong id="metaTitle">-</strong>
+            </div>
+            <div class="meta-item">
+              <span>内容类型</span>
+              <strong id="metaContentType">-</strong>
+            </div>
+            <div class="meta-item">
+              <span>主分类</span>
+              <strong id="metaDomain">-</strong>
+            </div>
+            <div class="meta-item">
+              <span>自动分类</span>
+              <strong id="metaCategory">-</strong>
+            </div>
+            <div class="meta-item">
+              <span>建档路径</span>
+              <strong id="metaArchivePath">-</strong>
+            </div>
+          </div>
+          <section class="archive-box" aria-live="polite">
+            <div class="archive-head">建档结果</div>
+            <div class="archive-row">
+              <span>状态</span>
+              <strong id="archiveStatus">未建档</strong>
+            </div>
+            <div class="archive-row">
+              <span>归档关系</span>
+              <strong id="archiveRelation">-</strong>
+            </div>
+            <div class="archive-row">
+              <span>父文档</span>
+              <strong id="archiveParent">-</strong>
+            </div>
+            <div class="archive-row">
+              <span>收纳子文档</span>
+              <strong id="archiveChildren">0</strong>
+            </div>
+            <div class="archive-row">
+              <span>统一入口</span>
+              <a class="archive-link" href="/history">历史文档库</a>
+            </div>
+            <div class="archive-row">
+              <span>存储根目录</span>
+              <strong>knowledge_base/</strong>
+            </div>
+            <div class="archive-row">
+              <span>档案路径</span>
+              <strong id="archivePath">-</strong>
+            </div>
+            <div class="archive-row">
+              <span>查看文档</span>
+              <a id="archiveOpenLink" class="archive-link is-disabled" href="#" target="_blank" rel="noreferrer">
+                暂无
+              </a>
+            </div>
+          </section>
+        </article>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

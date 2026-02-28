@@ -1,0 +1,2 @@
+# Python dependencies
+# Add your packages here, e.g., speechrecognition==3.10.0
